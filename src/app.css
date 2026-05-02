@@ -1,0 +1,578 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap');
+
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  --color-primary: #0F172A;
+  --color-accent: #2563EB;
+  --color-accent-soft: #F1F5F9;
+
+  --breakpoint-xs: 475px;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@layer base {
+  body {
+    @apply font-sans bg-white text-slate-900 antialiased;
+    letter-spacing: -0.01em;
+  }
+
+  /* Refined Typography Hierarchy */
+  h1 {
+    @apply text-slate-900 font-bold tracking-tight;
+    line-height: 1.15;
+  }
+
+  h2 {
+    @apply text-slate-800 font-semibold tracking-tight;
+  }
+
+  p {
+    @apply text-slate-500 font-normal;
+    line-height: 1.6;
+  }
+}
+
+@layer components {
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.875rem 2rem;
+    border-radius: 0.875rem;
+    font-weight: 700;
+    transition: all 0.3s;
+  }
+
+  .btn:active {
+    transform: scale(0.97);
+  }
+
+  .btn:hover {
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  }
+
+  .btn-primary {
+    background-color: #2563eb;
+    color: white;
+  }
+
+  .btn-primary:hover {
+    background-color: #1d4ed8;
+    box-shadow: 0 10px 15px -3px rgba(59, 130, 246, 0.2), 0 4px 6px -2px rgba(59, 130, 246, 0.1);
+    ring: 4px;
+    ring-color: rgba(59, 130, 246, 0.1);
+  }
+
+  .btn-secondary {
+    background-color: white;
+    color: #334155;
+    border: 1px solid #e2e8f0;
+  }
+
+  .btn-secondary:hover {
+    background-color: #f8fafc;
+    border-color: #cbd5e1;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  }
+
+  .glass {
+    background-color: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(24px);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+  }
+
+  .section-container {
+    max-width: 80rem;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+
+  /* Kanban Illustration Styles */
+  .kanban-board {
+    display: flex;
+    gap: 1rem;
+    padding: 1.5rem;
+    height: 100%;
+    width: 100%;
+  }
+
+  .kanban-col {
+    flex: 1;
+    background-color: rgba(248, 250, 252, 0.5);
+    border-radius: 1.5rem;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .kanban-card {
+    background-color: white;
+    border-radius: 0.875rem;
+    padding: 0.75rem;
+    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    border: 1px solid #f1f5f9;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .card-line {
+    height: 0.375rem;
+    border-radius: 9999px;
+    background-color: #f1f5f9;
+  }
+
+  .input-ios {
+    display: block;
+    width: 100%;
+    padding: 1rem 1.5rem;
+    border-radius: 0.875rem;
+    background-color: #f8fafc;
+    border: transparent;
+    transition: all;
+    border-width: 2px;
+    border-color: transparent;
+    outline: none;
+  }
+
+  .input-ios::placeholder {
+    color: #cbd5e1;
+  }
+
+  .input-ios:focus {
+    border-color: #2563eb;
+    background-color: white;
+  }
+
+  .input-ios {
+    font-weight: 500;
+  }
+
+  .bg-grid-slate {
+    background-size: 50px 50px;
+    background-image: linear-gradient(to right, #e2e8f0 1px, transparent 1px),
+      linear-gradient(to bottom, #e2e8f0 1px, transparent 1px);
+    mask-image: radial-gradient(ellipse at center, black, transparent 80%);
+  }
+
+  .bg-data-flow {
+    background-image:
+      radial-gradient(circle at 2px 2px, #f1f5f9 1.5px, transparent 0);
+    background-size: 40px 40px;
+    mask-image: radial-gradient(ellipse at center, black, transparent 95%);
+  }
+
+  .data-line-h {
+    position: absolute;
+    height: 1px;
+    background-color: #e2e8f0;
+    width: 100%;
+  }
+
+  .data-line-v {
+    position: absolute;
+    width: 1px;
+    background-color: #e2e8f0;
+    height: 100%;
+  }
+
+  .data-pulse-h {
+    position: absolute;
+    height: 1.5px;
+    width: 8rem;
+    background: linear-gradient(to right, transparent, #60a5fa, transparent);
+    opacity: 0;
+    animation: pulse-h 7s infinite linear;
+    top: -0.25px;
+  }
+
+  .data-pulse-v {
+    position: absolute;
+    width: 1.5px;
+    height: 8rem;
+    background: linear-gradient(to bottom, transparent, #60a5fa, transparent);
+    opacity: 0;
+    animation: pulse-v 9s infinite linear;
+    left: -0.25px;
+  }
+
+  /* Geometric Shapes - High Visibility Primary Soft */
+  .geo-diamond {
+    position: absolute;
+    background: rgba(59, 130, 246, 0.1);
+    border: 1px solid rgba(59, 130, 246, 0.3);
+    box-shadow: 0 0 40px rgba(59, 130, 246, 0.1);
+    clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+    animation: float-geo-v2 25s infinite ease-in-out;
+  }
+
+  .section-glow {
+    position: absolute;
+    width: 100%;
+    height: 600px;
+    background: radial-gradient(circle at center, rgba(59, 130, 246, 0.12), transparent 70%);
+    pointer-events: none;
+  }
+}
+
+@keyframes float-geo-v2 {
+
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+
+  33% {
+    transform: translate(30px, -40px) scale(1.05);
+  }
+
+  66% {
+    transform: translate(-20px, 20px) scale(0.95);
+  }
+}
+
+@keyframes pulse-h {
+  0% {
+    left: -20%;
+    opacity: 0;
+  }
+
+  10% {
+    opacity: 1;
+  }
+
+  90% {
+    opacity: 1;
+  }
+
+  100% {
+    left: 120%;
+    opacity: 0;
+  }
+}
+
+@keyframes pulse-v {
+  0% {
+    top: -20%;
+    opacity: 0;
+  }
+
+  10% {
+    opacity: 1;
+  }
+
+  90% {
+    opacity: 1;
+  }
+
+  100% {
+    top: 120%;
+    opacity: 0;
+  }
+}
+
+/* Animations */
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(60px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.reveal {
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.reveal.visible {
+  animation: reveal 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes float-task {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.animate-float-task {
+  animation: float-task 3s ease-in-out infinite;
+}
+
+@keyframes move-cursor-sequence {
+  0% {
+    transform: translate(40px, 140px) rotate(-15deg);
+    opacity: 0;
+  }
+
+  2% {
+    opacity: 1;
+  }
+
+  /* Phase 1: Grab Backlog Card */
+  8% {
+    transform: translate(140px, 180px) rotate(-15deg);
+  }
+
+  12% {
+    transform: translate(140px, 180px) scale(0.85) rotate(-5deg);
+  }
+
+  35% {
+    transform: translate(500px, 455px) scale(0.85) rotate(5deg);
+  }
+
+  /* Move to Active Slot 3 */
+  38% {
+    transform: translate(500px, 465px) scale(1) rotate(-15deg);
+  }
+
+  /* Drop */
+  /* Phase 2: Grab Active Card */
+  50% {
+    transform: translate(500px, 180px) rotate(-15deg);
+  }
+
+  54% {
+    transform: translate(500px, 180px) scale(0.85) rotate(-5deg);
+  }
+
+  75% {
+    transform: translate(875px, 315px) scale(0.85) rotate(-10deg);
+  }
+
+  /* Move to Done Slot 2 */
+  78% {
+    transform: translate(875px, 325px) scale(1) rotate(-15deg);
+  }
+
+  /* Drop */
+  /* Loop Finish */
+  92% {
+    opacity: 1;
+  }
+
+  98%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes drag-card-1-v3 {
+  0% {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  12% {
+    transform: translate(0, 0);
+    opacity: 1;
+    z-index: 10;
+  }
+
+  35% {
+    transform: translate(calc(100% + 3.95rem), 274px) rotate(-1.5deg);
+    z-index: 60;
+    box-shadow: 0 40px 80px rgba(0, 0, 0, 0.12);
+    opacity: 1;
+  }
+
+  38% {
+    transform: translate(calc(100% + 3.95rem), 284px);
+    z-index: 10;
+    box-shadow: none;
+    opacity: 1;
+  }
+
+  45%,
+  54%,
+  65%,
+  75% {
+    opacity: 1;
+    transform: translate(calc(100% + 3.95rem), 284px);
+  }
+
+  /* Slide Up Sequence: moves from Active slot 3 to slot 2 */
+  78%,
+  92% {
+    transform: translate(calc(100% + 3.95rem), 142px);
+    opacity: 1;
+    z-index: 10;
+  }
+
+  98%,
+  100% {
+    transform: translate(0, 0);
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+@keyframes drag-card-2-v3 {
+  0% {
+    opacity: 1;
+    visibility: visible;
+    z-index: 10;
+  }
+
+  54% {
+    transform: translate(0, 0);
+    opacity: 1;
+    z-index: 50;
+  }
+
+  75% {
+    transform: translate(calc(100% + 3.95rem), 132px) rotate(1.5deg);
+    z-index: 60;
+    box-shadow: 0 40px 80px rgba(0, 0, 0, 0.12);
+    opacity: 1;
+  }
+
+  78%,
+  92% {
+    transform: translate(calc(100% + 3.95rem), 142px);
+    z-index: 10;
+    box-shadow: none;
+    opacity: 1;
+  }
+
+  98%,
+  100% {
+    opacity: 0;
+    transform: translate(0, 0);
+    visibility: hidden;
+  }
+}
+
+@keyframes backlog-rise-v3 {
+
+  0%,
+  12% {
+    transform: translateY(0);
+    opacity: 1;
+    visibility: visible;
+  }
+
+  35%,
+  92% {
+    transform: translateY(-142px);
+    opacity: 1;
+  }
+
+  98%,
+  100% {
+    transform: translateY(0);
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+@keyframes active-rise-v3 {
+
+  0%,
+  54% {
+    transform: translateY(0);
+    opacity: 1;
+    visibility: visible;
+  }
+
+  78%,
+  92% {
+    transform: translateY(-142px);
+    opacity: 1;
+  }
+
+  98%,
+  100% {
+    transform: translateY(0);
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+@keyframes ghost-stack {
+
+  0%,
+  40% {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+
+  43%,
+  90% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+.kanban-cursor {
+  position: absolute;
+  z-index: 100;
+  pointer-events: none;
+  animation: move-cursor-sequence 12s infinite cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.animate-drag-card-1 {
+  animation: drag-card-1-v3 12s infinite cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.animate-drag-card-2 {
+  animation: drag-card-2-v3 12s infinite cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.animate-backlog-rise {
+  animation: backlog-rise-v3 12s infinite cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.animate-active-rise {
+  animation: active-rise-v3 12s infinite cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.kanban-ghost {
+  position: absolute;
+  inset: 0;
+  border: 2px dashed #bfdbfe;
+  border-radius: 1.5rem;
+  background-color: rgba(239, 246, 255, 0.3);
+  z-index: -10;
+  animation: ghost-stack 18s infinite;
+}
